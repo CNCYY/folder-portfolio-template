@@ -6,20 +6,35 @@
 
 ## 复制这段话给 AI，开始做你的作品集
 
-把整个仓库目录交给支持读文件的 AI 编程工具（Trae、Cursor、Claude Code 等），再复制下面这段作为开场白：
+把下面这段直接发给你用的 AI（Trae、Cursor、Claude Code 等），它不认识这个仓库也没关系——地址已经在里面：
 
 ```text
-我在用一份「Folder Portfolio」作品集模板。请先完整读完根目录的 SKILL.md，再按里面的指引帮我改，不要凭猜测直接动手。
+我要用这个作品集模板做自己的作品集，仓库地址：
+https://github.com/CNCYY/folder-portfolio-template.git
 
+请先做三件事：
+1. 如果当前目录还没有这份代码，就把它克隆下来（git clone 上面的地址）；已经有代码就直接跳过克隆，执行 npm install。
+2. 读一遍根目录的 README.md 和 SKILL.md，按里面的规则来办，不要凭猜测直接动手。
+3. 读完后告诉我：项目怎么在本地跑起来（npm run dev 的地址）。
+
+之后的规则：
 1. 先判断我要做的是「从零创建」还是「直接修改」；拿不准就先用一句话问我。
 2. 我不懂代码：每处改动请用大白话说明改的是什么、在哪个页面看得到，不要只丢文件名。
 3. 动手前先给我一份清单确认——要改哪几页、换哪些图或视频、文案往哪个方向调。
 4. 只能改 src/content/、src/config/、src/data/、public/assets/ 这四处；src/components 的版式与动效不要动。
 5. 我的经历、项目、数据、链接一律由我提供，不要替我编；暂时没有的地方留占位并标注 TODO。
-6. 每轮改完告诉我改了哪些文件、怎么预览（npm run dev），然后问我要不要继续下一处。
+6. 每轮改完告诉我改了哪些文件、怎么预览，然后问我要不要继续下一处。
 
-现在先问我：我是做什么方向的、手上有哪几个项目、有没有现成的图和视频。
+准备好之后，先问我：我是做什么方向的、手上有哪几个项目、有没有现成的图和视频。
 ```
+
+如果 AI 不能联网克隆，可以手动下载，步骤只有三步：
+
+1. 打开仓库主页 https://github.com/CNCYY/folder-portfolio-template ，点绿色的 **Code** 按钮 → **Download ZIP**（也可以直接下 [压缩包](https://github.com/CNCYY/folder-portfolio-template/archive/refs/heads/main.zip)）。
+2. 把下载到的 zip 解压到本地任意文件夹，例如桌面。
+3. 在 AI 工具里选「打开文件夹 / Open Folder」，选解压出来的 `folder-portfolio-template-main`，再把上面那段提示词发过去。这时它会跳过克隆，直接装依赖、跑起来。
+
+小提示：需要先装好 Node.js 18 或更高版本（nodejs.org 下 LTS 版即可）；装完在终端输入 `node -v` 能看到版本号就说明可以了。
 
 ## 技术栈
 
