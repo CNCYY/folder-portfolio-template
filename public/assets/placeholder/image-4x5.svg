@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1250" viewBox="0 0 1000 1250">
+  
+  <rect width="1000" height="1250" fill="#F7F5EF"/>
+  <rect x="35" y="35" width="930" height="1180" fill="none" stroke="#D6D3D1" stroke-width="2.5" stroke-dasharray="12 9"/>
+  <text x="50%" y="47%" text-anchor="middle" font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif" font-size="72" fill="#A8A29E" letter-spacing="2">示例图片</text>
+  <text x="50%" y="56%" text-anchor="middle" font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif" font-size="38" fill="#C4BFB9" letter-spacing="1">替换为你的素材</text>
+</svg>

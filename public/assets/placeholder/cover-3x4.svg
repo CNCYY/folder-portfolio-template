@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200">
+  <rect width="900" height="1200" fill="#F7F5EF"/>
+  <rect x="32" y="32" width="836" height="1136" fill="none" stroke="#D6D3D1" stroke-width="2.5" stroke-dasharray="12 9"/>
+  <circle cx="450" cy="546" r="99" fill="#E7E0D2"/>
+  <path d="M425.08 505.95 L494.5 546 L425.08 586.05 Z" fill="#FFFFFF"/>
+  <text x="50%" y="61%" text-anchor="middle" font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif" font-size="65" fill="#A8A29E" letter-spacing="2">示例视频封面</text>
+  <text x="50%" y="67%" text-anchor="middle" font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif" font-size="34" fill="#C4BFB9" letter-spacing="1">3:4 · 换成你的封面图</text>
+</svg>

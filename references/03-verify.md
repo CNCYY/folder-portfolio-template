@@ -17,7 +17,7 @@ npm run lint
 取改动里新写的每个 `/assets/...` 路径，逐个确认文件在磁盘上：
 
 ```powershell
-Test-Path 'public/assets/aistudio/你的文件.webp'
+Test-Path 'public/assets/placeholder/你的文件.webp'
 ```
 
 返回 `False` 就是路径写错了。页面上不会报错，只会显示空白。
@@ -41,7 +41,7 @@ git diff --stat
 
 固定三段，缺一段都不算完成：
 
-> **改了什么**：`src/content/chapters/ai-gift.ts` 的 `sections[1].video` 换成 `/assets/aistudio/new.mp4`。
+> **改了什么**：`src/content/chapters/ai-gift.ts` 的 `sections[1].video` 换成 `/assets/placeholder/new.mp4`。
 > **影响哪里**：第2页的 2 号区块（子项视频），选中「AI实现及后端上架」时生效；版式未变。
 > **怎么自己看**：`npm run dev` → 打开 `http://localhost:3000` → 滚到第2页 → 点第二个子项。
 

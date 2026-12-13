@@ -1,6 +1,8 @@
-# CNCYY 个人作品集
+# 个人作品集模板 · Folder Portfolio
 
-以「实体文件夹 / 纸质档案」为视觉概念的个人作品集：封面散落的作品卡与硫酸纸简介、侧边手绘索引标签、逐屏吸附滚动，以及五个作品大页。
+以「实体文件夹 / 纸质档案」为视觉概念的个人作品集模板：封面散落的作品卡与硫酸纸简介、侧边手绘索引标签、逐屏吸附滚动，以及五个作品大页。
+
+仓库里的姓名、简介、邮箱、项目文案与数据都是示例占位，替换成你自己的内容即可。
 
 ## 复制这段话给 AI，开始做你的作品集
 
@@ -62,11 +64,14 @@ docs/               项目背景素材（不参与构建）
 
 ## 素材
 
-- `public/assets/aistudio/`：作品图与演示视频，代码中以 `/assets/aistudio/...` 引用
-- `public/assets/aigc/`：AIGC 页的竖屏视频
-- `src/assets/`：贴纸、卡套等随构建哈希命名的图片
+- `public/assets/placeholder/`：全部占位素材，代码以 `/assets/placeholder/...` 引用
+  - 图片是 SVG 占位图（按比例命名，如 `image-16x9.svg`、`hero-01.svg`）
+  - 视频位用的是带播放圆标的封面图：`cover-16x9.svg` / `cover-9x16.svg` / `cover-3x4.svg`。视频字段填图片路径时会渲染成静态封面，不播放、不显示进度条；等你剪好视频，把路径换成 `.mp4` 即可自动切回播放
+- `src/assets/`：贴纸、挂绳、加载插画等随构建哈希命名的设计素材
 
-新增素材直接放入对应目录，并在章节文件里写上同样的路径即可。
+页脚的「Contact me」卡套分两层：外层透明塑料壳是 `src/assets/badge-shell.webp`，内层紫色卡片由 `src/App.tsx` 的 `ContactCardBadge` 用 SVG 画。卡片配色改 `src/config/site.ts` 的 `badge`（渐变起止色、描边、标题与条纹色），文案与照片框位置改那段 SVG。
+
+替换方式：把你的图片视频放进 `public/assets/`（建议新建 `public/assets/your-works/`），再在章节文件里把路径改成 `/assets/your-works/xxx.jpg`。图片建议保持原比例，视频保持竖屏或横屏方向，版式不会变。
 
 ## 交给 AI 改
 
@@ -80,7 +85,7 @@ docs/               项目背景素材（不参与构建）
 
 代码以 [MIT](LICENSE) 协议开源：可自由使用、修改与再发布，保留版权声明即可。
 
-作品内容不随 MIT 授权。`public/assets/`、`src/assets/`、`docs/` 中的图片、视频与文字为作者本人作品，版权保留，仅授权在本作品集中展示；如需另作他用请先联系作者。
+作品内容不随 MIT 授权。`src/assets/` 与 `docs/` 中的贴纸、插画、版式蓝图与背景文字为作者本人作品，版权保留，仅授权在本作品集中展示；`public/assets/placeholder/` 下的占位图与占位视频是模板自带的占位素材，可自由替换或删除。
 
 `src/components/GiftAccordion.tsx` 的交互实现移植自 bencho.dev 的 ImageAccordion（MIT），该部分版权归原作者。
 

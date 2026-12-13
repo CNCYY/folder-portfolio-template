@@ -2,9 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence, type Transition } from 'motion/react';
 import { DESIGNER_INFO, PROJECTS } from '../data/portfolioData';
 import { X } from 'lucide-react';
-import avatarSticker from '../assets/stickers/avatar.png';
 import ropeSticker from '../assets/stickers/rope.png';
 import { UI_TEXT } from '../content/ui-text';
+import { CHAPTERS } from '../content/chapters';
 
 interface Props {
   activeTab: 'all' | 'tools' | 'interaction';
@@ -15,37 +15,12 @@ interface Props {
   activeProjectInView?: string;
 }
 
-const PROFILE_ITEMS: { no: string; name: string; line1: string; line2?: string }[] = [
-  {
-    no: '01',
-    name: '物料定制平台',
-    line1: '内部效率工具 / 业务流程优化',
-    line2: '需求抽象、功能设计、AI 辅助开发、独立落地',
-  },
-  {
-    no: '02',
-    name: 'AI生成礼物活动',
-    line1: 'AI 应用探索 / 社交互动玩法',
-    line2: '业务机会识别、玩法机制、AI 工作流、系统衔接',
-  },
-  {
-    no: '03',
-    name: 'AI+H5活动',
-    line1: 'vibe coding 的实际落地 / 社交互动玩法',
-    line2: '通过 ai 将创意快速落地、快速简便上线',
-  },
-  {
-    no: '04',
-    name: '其他探索',
-    line1: '个人创意原型',
-    line2: '视觉探索、交互实验、快速实现',
-  },
-  {
-    no: '05',
-    name: '一些AIGC产出',
-    line1: '在视频礼物中的尝试',
-  },
-];
+/** 硫酸纸目录：序号与标题绑定大页，说明文案在 ui-text 的 sheetNotes 里单独维护 */
+const SHEET_ITEMS: { no: string; name: string; lines: string[] }[] = CHAPTERS.map((ch) => ({
+  no: ch.number,
+  name: ch.title,
+  lines: UI_TEXT.hero.sheetNotes[ch.id] ?? [],
+}));
 
 /** Fine grain noise used on the vellum surfaces (frosted tracing paper look) */
 const VELLUM_NOISE =
@@ -74,15 +49,16 @@ const ProfileSheetContent: React.FC<{ scale?: 'sm' | 'lg' }> = ({ scale = 'sm' }
       </div>
 
       <div className={scale === 'lg' ? 'mt-14 sm:mt-20 space-y-12 sm:space-y-16' : 'mt-6 space-y-5'}>
-        {PROFILE_ITEMS.map((item) => (
+        {SHEET_ITEMS.map((item) => (
           <div key={item.no} className="flex items-start gap-4 sm:gap-8">
             <div className={`shrink-0 ${scale === 'lg' ? 'w-40 sm:w-52' : 'w-20'}`}>
               <div className={`font-sans text-stone-500 ${noCls}`}>{item.no}</div>
               <div className={`font-semibold text-stone-900 ${nameCls}`}>{item.name}</div>
             </div>
             <div className={`text-stone-600 font-sans ${descCls}`}>
-              <p>{item.line1}</p>
-              {item.line2 && <p>{item.line2}</p>}
+              {item.lines.map((line, i) => (
+                <p key={i}>{line}</p>
+              ))}
             </div>
           </div>
         ))}
@@ -197,7 +173,7 @@ export const ScatteredFolderHero: React.FC<Props> = ({
                 }}
               >
                 <img
-                  src={avatarSticker}
+                  src="/assets/placeholder/avatar.svg"
                   alt={DESIGNER_INFO.name}
                   className="h-[134px] w-auto object-contain rounded-full"
                 />
@@ -232,12 +208,12 @@ export const ScatteredFolderHero: React.FC<Props> = ({
             <BlurFadeIn delay={0.48}>
               <div className="flex items-center flex-wrap gap-3 pt-1 text-xs text-stone-600 font-sans">
                 <a
-                  href="https://github.com/CNCYY"
+                  href="https://github.com/yourname"
                   target="_blank"
                   rel="noreferrer"
                   className="font-sans text-stone-900 font-medium hover:underline cursor-pointer"
                 >
-                  GitHub @CNCYY ↗
+                  GitHub @yourname ↗
                 </a>
                 {/* 暂时隐藏：2 款线上开源工具 */}
                 {/* <span aria-hidden="true" className="text-stone-300">·</span>
@@ -372,7 +348,7 @@ export const ScatteredFolderHero: React.FC<Props> = ({
                 className="absolute left-[340px] top-[176px] w-40 aspect-square cursor-pointer group"
               >
                 <img
-                  src="/assets/aigc/thumb-03.png"
+                  src="/assets/placeholder/thumb-aigc.svg"
                   alt="一些 AIGC 产出"
                   draggable={false}
                   className="w-full h-full object-contain drop-shadow-[0_12px_26px_rgba(0,0,0,0.18)] group-hover:scale-[1.04] transition-transform duration-500"
@@ -401,7 +377,7 @@ export const ScatteredFolderHero: React.FC<Props> = ({
                 className="absolute right-1 top-[72px] w-64 aspect-[4/5] cursor-pointer group"
               >
                 <img
-                  src="/assets/aistudio/hero_ai_gift_back.webp"
+                  src="/assets/placeholder/hero-fold.svg"
                   alt="AI 礼物折页卡"
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-contain drop-shadow-[0_13px_26px_rgba(0,0,0,0.16)] transition-transform duration-500 group-hover:scale-[1.03]"

@@ -9,9 +9,20 @@ export const UI_TEXT = {
     /** 文件夹侧边模切小标签 */
     folderTab: '2026 portfolio',
     /** 文件夹口袋上的签名 */
-    signature: 'Studio CNCYY',
+    signature: 'Your Studio',
     /** AIGC 缩略卡悬停时出现的手写小字 */
     aigcThumbLabel: 'AIGC 产出',
+    /**
+     * 封面硫酸纸目录的说明文案：序号与标题自动取自大页（chapters 的 number / title），
+     * 这里只配每条下面的说明行，key 是大页 id；数组里可写 0～2 行，留空则不渲染。
+     */
+    sheetNotes: {
+      'svga-tools': ['内部效率工具 / 业务流程优化', '需求抽象、功能设计、开发与独立交付'],
+      'ai-gift': ['AI 应用探索 / 社交互动玩法', '玩法机制、AI 工作流、系统衔接'],
+      'vibe-h5': ['AI 辅助落地 / 社交互动玩法', '用 AI 把创意快速做成可上线页面'],
+      'creative-collection': ['个人创意原型', '视觉探索、交互实验、快速实现'],
+      'aigc-works': ['生成内容的尝试'],
+    } as Record<string, string[]>,
   },
   chapter: {
     /** 介绍区「背景」小标题 */

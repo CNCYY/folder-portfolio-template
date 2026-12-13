@@ -32,7 +32,7 @@ export interface ChapterSection {
   github?: string;
   /** 在线体验链接，渲染在 GitHub 右侧 */
   site?: string;
-  /** 子项演示视频，配置后右侧视频随选中子项切换 */
+  /** 子项演示视频，配置后右侧视频随选中子项切换（也可填图片路径，渲染为静态封面） */
   video?: string;
   /** 视频宽度类（不配置默认 w-full） */
   videoWidth?: string;
@@ -58,7 +58,8 @@ export interface Chapter {
   tabLabel: string;
   tabActive: string;
   group: ChapterGroup;
-  /** 右侧演示视频；配置后大页布局变为：左上介绍 + 左下子项列表 + 右侧视频 */
+  /** 右侧演示视频；配置后大页布局变为：左上介绍 + 左下子项列表 + 右侧视频
+   *  也可以填图片路径（如 /assets/placeholder/cover-16x9.svg），此时渲染为静态封面 */
   demoVideo?: string;
   /** 视频面板样式：unified = 16:9 满宽统一面板（默认，切换子项尺寸恒定）；
       original = 保持视频原始尺寸（videoWidth 决定宽度），适合内容较少的页面 */
@@ -67,7 +68,8 @@ export interface Chapter {
   inlineList?: boolean;
   /** 画廊式三列布局：左列介绍+图片轮播、中列视频、右列列表导航 */
   showcase?: boolean;
-  /** 纯视频横排页：只渲染标题与横向排列的 9:16 视频；src 为 null 时渲染占位卡 */
+  /** 纯视频横排页：只渲染标题与横向排列的 9:16 视频；src 为 null 时渲染占位卡，
+      填图片路径时渲染为静态封面 */
   videoRow?: { src: string | null; caption?: string }[];
   coreValue: string;
   /** 介绍区背景段落（未配置则不渲染该段落） */

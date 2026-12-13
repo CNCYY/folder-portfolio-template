@@ -15,9 +15,106 @@ import { SITE } from './config/site';
 import { NAVIGATION, resolveChapters } from './config/navigation';
 import { FEATURES } from './config/features';
 import { UI_TEXT } from './content/ui-text';
-import cardHolder from './assets/card-holder.webp';
+import badgeShell from './assets/badge-shell.webp';
 
 const CONTACT_EMAIL = SITE.email;
+
+/**
+ * 页脚「Contact me」卡套：
+ * 外层透明塑料壳用图片（src/assets/badge-shell.webp），内层紫色卡片是独立的 SVG，
+ * 坐标系 1106 × 623、圆角 13，改文案、配色、头像框只动卡片部分即可。
+ */
+const ContactCardBadge: React.FC = () => (
+  <>
+    {/* 透明卡套外壳 */}
+    <img src={badgeShell} alt="" aria-hidden="true" draggable={false} className="w-full h-auto block" />
+
+    {/* 紫色卡片：1106 × 623，圆角 13 */}
+    <svg
+      viewBox="0 0 1106 623"
+      role="img"
+      aria-label={UI_TEXT.footer.emailAlt}
+      className="absolute block"
+      style={{ left: '4.5%', top: '13.1%', width: '91%', aspectRatio: '1106 / 623' }}
+    >
+      <defs>
+        <linearGradient id="badge-paper" x1="0" y1="0" x2="0.3" y2="1">
+          <stop offset="0%" stopColor={SITE.badge.paperFrom} />
+          <stop offset="100%" stopColor={SITE.badge.paperTo} />
+        </linearGradient>
+      </defs>
+
+      {/* 卡片本体 */}
+      <rect x="0" y="0" width="1106" height="623" rx="13" fill="url(#badge-paper)" stroke={SITE.badge.border} strokeWidth="2" />
+
+      {/* 标题 */}
+      <text
+        x="700"
+        y="180"
+        textAnchor="middle"
+        fontFamily="'Playfair Display', Georgia, serif"
+        fontSize="124"
+        fontWeight="700"
+        fill={SITE.badge.ink}
+        letterSpacing="1"
+      >
+        Contact me
+      </text>
+
+      {/* 头像占位：3:4 */}
+      <rect x="76" y="150" width="225" height="300" fill="#FFFFFF" stroke="#DED6EC" />
+      <rect x="84" y="158" width="209" height="284" fill="none" stroke="#C9C2D6" strokeWidth="2" strokeDasharray="10 8" />
+      <text
+        x="189"
+        y="292"
+        textAnchor="middle"
+        fontFamily="'Plus Jakarta Sans', sans-serif"
+        fontSize="24"
+        fill="#A9A2B8"
+        letterSpacing="2"
+      >
+        你的照片
+      </text>
+      <text
+        x="189"
+        y="324"
+        textAnchor="middle"
+        fontFamily="'Plus Jakarta Sans', sans-serif"
+        fontSize="17"
+        fill="#BFB9CC"
+        letterSpacing="1"
+      >
+        3:4
+      </text>
+
+      {/* 底部条纹 */}
+      <rect x="76" y="536" width="954" height="18" fill={SITE.badge.ink} />
+      <rect x="76" y="570" width="954" height="9" fill={SITE.badge.ink} />
+
+      {/* 装饰：星星与圆点 */}
+      <path
+        d="M112 62 L120 84 L143 86 L125 101 L131 124 L112 111 L93 124 L99 101 L81 86 L104 84 Z"
+        fill="#FFF8E1"
+        stroke="#E8DFC2"
+        strokeWidth="2"
+      />
+      <path
+        d="M332 292 L337 304 L350 305 L340 313 L343 326 L332 319 L321 326 L324 313 L314 305 L327 304 Z"
+        fill="none"
+        stroke="#8C87A0"
+        strokeWidth="2"
+      />
+      <path
+        d="M978 452 L987 475 L1011 477 L993 493 L999 517 L978 503 L957 517 L963 493 L945 477 L969 475 Z"
+        fill="#DDEEF6"
+        stroke="#C6DCE8"
+        strokeWidth="2"
+      />
+      <circle cx="352" cy="470" r="14" fill="none" stroke="#8C87A0" strokeWidth="2" />
+      <circle cx="100" cy="590" r="8" fill="none" stroke="#B9B4C6" strokeWidth="2" />
+    </svg>
+  </>
+);
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<'all' | 'tools' | 'interaction'>('all');
@@ -247,12 +344,7 @@ export default function App() {
           <div data-parallax="0.1" className="flex w-full sm:w-auto items-center justify-center sm:justify-start self-start">
             <SwingBadge ropeLength={150}>
               <div className="relative w-[430px] sm:w-[600px] select-none">
-                <img
-                  src={cardHolder}
-                  alt={UI_TEXT.footer.emailAlt}
-                  draggable={false}
-                  className="w-full h-auto block"
-                />
+                <ContactCardBadge />
                 {/* 邮箱地址：点击复制，悬停出现解释卡片 */}
                 <Tooltip
                   content={emailCopied ? UI_TEXT.footer.copiedHint : UI_TEXT.footer.copyHint}
@@ -260,7 +352,7 @@ export default function App() {
                   side="bottom"
                   tone="#FAF6ED"
                   hug
-                  containerClassName="absolute left-[64.64%] top-[49%] w-[28%] text-center"
+                  containerClassName="absolute left-[63%] top-[49%] w-[26%] text-center -translate-y-1/2"
                 >
                   <button
                     type="button"

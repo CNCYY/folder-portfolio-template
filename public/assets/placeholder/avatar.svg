@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+  <defs>
+    <clipPath id="c"><circle cx="240" cy="240" r="228"/></clipPath>
+  </defs>
+  <circle cx="240" cy="240" r="228" fill="#F7F5EF" stroke="#D6D3D1" stroke-width="4"/>
+  <g clip-path="url(#c)">
+    <circle cx="240" cy="196" r="78" fill="#E7E5E4"/>
+    <path d="M84 440c0-78 70-140 156-140s156 62 156 140z" fill="#E7E5E4"/>
+  </g>
+  <text x="50%" y="440" text-anchor="middle" font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif" font-size="26" fill="#A8A29E">示例头像</text>
+</svg>

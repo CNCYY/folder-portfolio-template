@@ -2,6 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
 import loadingArt from '../assets/loading-rummage.webp';
 
+/** 判断视频字段里填的是不是真的视频：
+ *  content 层的 video / demoVideo / videoRow.src 也允许填图片路径，
+ *  填图片时按静态封面渲染（不播放、不显示进度条），方便还没剪好视频时先占位。 */
+export const isVideoSrc = (src: string) => /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(src);
+
 /**
  * 视口感知的自动播放视频：
  * 滚入视口（过半可见）才播放，滚出即暂停——src 常驻不释放，
@@ -119,6 +124,20 @@ export const AutoVideo = ({
     draggingRef.current = false;
     e.currentTarget.releasePointerCapture(e.pointerId);
   };
+
+  // 图片占位：视频字段填了图片时，直接渲染静态封面
+  if (!isVideoSrc(src)) {
+    return (
+      <motion.div
+        className="relative h-full overflow-hidden"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
+      >
+        <img src={src} alt="" draggable={false} className={className} />
+      </motion.div>
+    );
+  }
 
   return (
     <motion.div

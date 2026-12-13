@@ -36,7 +36,8 @@
 
 **第 4 步 · 素材**
 
-- 图片、视频放进 `public/assets/aistudio/`（或新建自己的子目录），路径以 `/assets/` 开头
+- 图片、视频放进 `public/assets/`（建议新建 `public/assets/your-works/` 这类子目录），路径以 `/assets/` 开头
+- 仓库自带的占位素材在 `public/assets/placeholder/`，可以直接覆盖同名文件，也可以另建目录再改引用
 - 竖屏视频要问清尺寸，用来决定 `videoWidth`；不确定就先按竖屏处理，把裁边留给他看效果时再调
 - 没有素材时不要留空，也不要用网图；用占位色块并标 `TODO`
 

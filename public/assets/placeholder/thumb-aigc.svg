@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <rect width="800" height="800" fill="none"/>
+  <rect x="28" y="28" width="744" height="744" rx="28" fill="#FFFFFF" fill-opacity="0.94" stroke="#D6D3D1" stroke-width="2.5" stroke-dasharray="12 9"/>
+  <text x="50%" y="47%" text-anchor="middle" font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif" font-size="58" fill="#A8A29E" letter-spacing="2">示例图片</text>
+  <text x="50%" y="56%" text-anchor="middle" font-family="'Plus Jakarta Sans','PingFang SC','Microsoft YaHei',sans-serif" font-size="30" fill="#C4BFB9" letter-spacing="1">可自由上传或删除</text>
+</svg>

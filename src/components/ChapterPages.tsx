@@ -7,7 +7,7 @@ import { Gallery } from './Gallery';
 import { GiftAccordion } from './GiftAccordion';
 import { MiniCarousel } from './MiniCarousel';
 import { ReceiptBoard } from './ReceiptBoard';
-import { AutoVideo } from './AutoVideo';
+import { AutoVideo, isVideoSrc } from './AutoVideo';
 import { Tooltip } from './ui/tooltip-card';
 import { UI_TEXT } from '../content/ui-text';
 
@@ -217,6 +217,11 @@ const AigcVideo: React.FC<{ src: string; active: boolean; onActivate: () => void
     el.muted = !active;
     if (active) void el.play().catch(() => {});
   }, [active]);
+
+  // 图片占位：videoRow.src 填图片时按静态封面渲染，不播放也不显示声音提示
+  if (!isVideoSrc(src)) {
+    return <img src={src} alt="" draggable={false} className="w-full h-full object-cover" />;
+  }
 
   return (
     <div className="group relative w-full h-full">
