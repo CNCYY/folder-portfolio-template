@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif">
+  <rect width="1200" height="760" fill="#FAF7F1"/>
+
+  <text x="40" y="56" font-size="12" letter-spacing="2" fill="#B0A69B" font-family="Consolas,monospace">FOLDER PORTFOLIO · STRUCTURE MAP</text>
+  <text x="40" y="94" font-size="26" font-weight="700" fill="#3F3A36">三层结构：能改的、只动开关的、别碰的</text>
+  <text x="40" y="120" font-size="13" fill="#8C8078">改内容不会影响版式；改版式一定在第三层，需要确认。</text>
+
+  <!-- 内容层 -->
+  <rect x="40" y="150" width="352" height="400" rx="12" fill="#F1F4EC" stroke="#BAC7AE" stroke-width="1.5"/>
+  <text x="64" y="184" font-size="15" font-weight="700" fill="#3F3A36">① 内容层 · 可以随便改</text>
+  <text x="64" y="206" font-size="12" fill="#7B8A6C">改文案、换图、换视频、增删子项</text>
+  <line x1="64" y1="220" x2="368" y2="220" stroke="#CBD6BF"/>
+  <text x="64" y="248" font-size="12" fill="#4C4A45" font-family="Consolas,monospace">content/chapters/</text>
+  <text x="80" y="270" font-size="11" fill="#8C8078">一章一文件，共 5 个</text>
+  <text x="64" y="296" font-size="12" fill="#4C4A45" font-family="Consolas,monospace">content/chapters/types.ts</text>
+  <text x="80" y="318" font-size="11" fill="#8C8078">字段字典（只读，别改）</text>
+  <text x="64" y="344" font-size="12" fill="#4C4A45" font-family="Consolas,monospace">content/ui-text.ts</text>
+  <text x="80" y="366" font-size="11" fill="#8C8078">界面固定文案</text>
+  <text x="64" y="392" font-size="12" fill="#4C4A45" font-family="Consolas,monospace">data/portfolioData.ts</text>
+  <text x="80" y="414" font-size="11" fill="#8C8078">封面卡片 + 自我介绍</text>
+  <text x="64" y="440" font-size="12" fill="#4C4A45" font-family="Consolas,monospace">public/assets/</text>
+  <text x="80" y="462" font-size="11" fill="#8C8078">图片与视频放这里</text>
+  <text x="64" y="504" font-size="11" fill="#7B8A6C">新增一页 = 新建文件 + index.ts 追加一行</text>
+
+  <!-- 配置层 -->
+  <rect x="424" y="150" width="352" height="400" rx="12" fill="#F8F1E1" stroke="#D8C7A4" stroke-width="1.5"/>
+  <text x="448" y="184" font-size="15" font-weight="700" fill="#3F3A36">② 配置层 · 只动开关</text>
+  <text x="448" y="206" font-size="12" fill="#9A8A66">页序、显隐、站点信息、功能开关</text>
+  <line x1="448" y1="220" x2="752" y2="220" stroke="#E4D6B8"/>
+  <text x="448" y="248" font-size="12" fill="#4C4A45" font-family="Consolas,monospace">config/site.ts</text>
+  <text x="464" y="270" font-size="11" fill="#8C8078">标题 / 描述 / 邮箱 / 页脚署名</text>
+  <text x="448" y="296" font-size="12" fill="#4C4A45" font-family="Consolas,monospace">config/navigation.ts</text>
+  <text x="464" y="318" font-size="11" fill="#8C8078">chapterOrder / hiddenChapters</text>
+  <text x="448" y="344" font-size="12" fill="#4C4A45" font-family="Consolas,monospace">config/features.ts</text>
+  <text x="464" y="366" font-size="11" fill="#8C8078">加载动画 / 涂鸦 / 视差 / 搜索</text>
+  <text x="448" y="416" font-size="11" fill="#9A8A66">这些开关都是「整站级」，不能隐藏页内某一栏</text>
+
+  <!-- 展示层 -->
+  <rect x="808" y="150" width="352" height="400" rx="12" fill="#F7E7E2" stroke="#D3A79B" stroke-width="1.5"/>
+  <text x="832" y="184" font-size="15" font-weight="700" fill="#8E4F42">③ 展示层 · 不要改</text>
+  <text x="832" y="206" font-size="12" fill="#A97365">版式、动效、交互全在这里</text>
+  <line x1="832" y1="220" x2="1136" y2="220" stroke="#E5C4BB"/>
+  <text x="832" y="248" font-size="12" fill="#4C4A45" font-family="Consolas,monospace">components/ChapterPages.tsx</text>
+  <text x="848" y="270" font-size="11" fill="#8C8078">五种版式的渲染逻辑</text>
+  <text x="832" y="296" font-size="12" fill="#4C4A45" font-family="Consolas,monospace">components/ScatteredFolderHero.tsx</text>
+  <text x="848" y="318" font-size="11" fill="#8C8078">封面（含 5 条目录文案）</text>
+  <text x="832" y="344" font-size="12" fill="#4C4A45" font-family="Consolas,monospace">components/…（其余全部）</text>
+  <text x="848" y="366" font-size="11" fill="#8C8078">视频、画廊、手风琴、贴纸…</text>
+  <text x="832" y="416" font-size="11" fill="#A97365">改这里会导致版式 / 动效变化，必须先问人</text>
+  <text x="832" y="440" font-size="11" fill="#A97365">想「删掉某一栏」通常只能改这一层</text>
+
+  <!-- 流向 -->
+  <rect x="40" y="590" width="1120" height="120" rx="12" fill="#FFFFFF" stroke="#E0D9CE" stroke-width="1.5"/>
+  <text x="64" y="622" font-size="12" letter-spacing="1.5" fill="#B0A69B" font-family="Consolas,monospace">DATA FLOW</text>
+  <text x="64" y="656" font-size="14" fill="#4C4A45">章节数据 + 配置</text>
+  <text x="64" y="680" font-size="12" fill="#8C8078">chapters/*.ts · config/*.ts</text>
+  <path d="M 250 664 L 320 664" stroke="#C9BFAF" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="352" y="656" font-size="14" fill="#4C4A45">展示层渲染</text>
+  <text x="352" y="680" font-size="12" fill="#8C8078">ChapterPages.tsx 按字段组合选版式</text>
+  <path d="M 578 664 L 648 664" stroke="#C9BFAF" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="680" y="656" font-size="14" fill="#4C4A45">页面</text>
+  <text x="680" y="680" font-size="12" fill="#8C8078">封面 + 5 个大页 + 页脚</text>
+  <text x="900" y="656" font-size="13" font-weight="700" fill="#8E4F42">版式不是写出来的，是字段算出来的</text>
+  <text x="900" y="680" font-size="12" fill="#8C8078">详见每页蓝图下方「版式判定」</text>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#C9BFAF"/>
+    </marker>
+  </defs>
+</svg>
